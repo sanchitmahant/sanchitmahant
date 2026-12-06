@@ -5,7 +5,7 @@
 - **Current Role:** Assistant AI Software Engineer (Industrial Placement) @ **Omnitech Business Ltd** (UK, Jun 2026 – Jan 2027)
 - **Prior Experience:** Technical Support Engineer & Workflow Coordinator @ **Wipro Limited** (Dell Technologies Enterprise Storage Account, Apr 2022 – Sep 2023)
 - **Education:** MSc Computer Science (with Industrial Placement), **University of East London** (CAS course end: **22 Jan 2027**)
-- **Availability:** **20 hrs/week UK AI Internships / Part-Time Engineering now**, transitioning to **Full-Time (40+ hrs/wk) 2-Year UK Graduate Route after 22 January 2027** (&pound;0 immediate employer sponsorship cost), plus India & Global Remote
+- **Availability:** **20 hrs/week UK AI Internships / Part-Time Engineering now** (during MSc studies), eligible for **40+ hrs/week Full-Time work after CAS course end (22 January 2027)** and subsequent **2-Year UK Graduate Route** (&pound;0 immediate employer sponsorship fee), plus India & Global Remote
 - **Live Interactive Portfolio:** [sanchitkaushal.com](https://sanchitkaushal.com) · **Semantic ATS & Job Copilot:** [novoracareer.vercel.app](https://novoracareer.vercel.app)
 
 ---
