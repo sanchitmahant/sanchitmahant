@@ -39,8 +39,8 @@
     <text x="588" y="71" fill="#79c0ff" font-size="12" class="mono">Wake Lock + Gemini AI · 0.088 ms</text>
 
     <rect x="858" y="0" width="270" height="84" rx="8" fill="#0d1117" stroke="#30363d"/>
-    <text x="874" y="25" fill="#8b949e" font-size="11" class="mono">UK SPONSOR SQLITE + MCP</text>
-    <text x="874" y="51" fill="#f0f6fc" font-size="21" font-weight="700" class="sans">126,718 Rows Live</text>
-    <text x="874" y="71" fill="#79c0ff" font-size="12" class="mono">GOV.UK Full Register · FastMCP</text>
+    <text x="874" y="25" fill="#8b949e" font-size="11" class="mono">STATEFUL DAG + N8N DOCKER</text>
+    <text x="874" y="51" fill="#f0f6fc" font-size="21" font-weight="700" class="sans">5/5 Pytest + DLQ</text>
+    <text x="874" y="71" fill="#79c0ff" font-size="12" class="mono">HITL Gates · n8n + Ollama</text>
   </g>
 </svg>

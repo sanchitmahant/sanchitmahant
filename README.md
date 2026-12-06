@@ -1,51 +1,71 @@
 <div align="center">
-  <a href="https://sanchitkaushal.com" target="_blank">
-    <img src="./assets/hero-terminal.svg" alt="Sanchit Kaushal — Applied AI &amp; Backend Software Engineer" width="100%"/>
-  </a>
-  <br/><br/>
-  <a href="https://sanchitkaushal.com"><img src="https://img.shields.io/badge/LIVE_PORTFOLIO-sanchitkaushal.com-2563eb?style=for-the-badge" alt="Live AI Portfolio"/></a>
-  <a href="https://sanchitkaushal.com/assets/Sanchit_Kaushal_Resume.pdf"><img src="https://img.shields.io/badge/1--PAGE_UK_CV-Download_PDF-0f172a?style=for-the-badge" alt="Resume PDF"/></a>
-  <a href="https://linkedin.com/in/sanchitmahant"><img src="https://img.shields.io/badge/LinkedIn-sanchitmahant-0a66c2?style=for-the-badge" alt="LinkedIn"/></a>
+  <img src="assets/hero-terminal.svg" alt="Sanchit Kaushal — Applied AI Systems Engineer" width="100%" />
 </div>
 
-<br/>
+<p align="center">
+  <a href="https://sanchitkaushal.com/"><strong>Interactive Portfolio</strong></a> ·
+  <a href="https://sanchitkaushal.com/apps/interview-prep/"><strong>Architecture Defense Playbook</strong></a> ·
+  <a href="https://www.linkedin.com/in/sanchitmahant/"><strong>LinkedIn</strong></a> ·
+  <a href="mailto:sanchitkaushal280@gmail.com"><strong>Email</strong></a>
+</p>
+
+---
+
+Applied **AI Software Engineer & MSc Computer Science (London)** focused on **grounded retrieval (`BM25 + RRF k=60 + Stage-2 Reranker`)**, **multi-provider inference gateways (`Groq -> Gemini -> local Ollama`)**, **OpenTelemetry-style tracing**, and **fail-closed Pydantic v2 tool contracts**.
+
+> **UK Work Authorization:** Right to work immediately **20 hrs/week PAYE** now; **40+ hrs/week full-time** upon MSc completion in **late January 2027** (**2-Year UK Graduate Route**, £0 immediate visa sponsor fee).
+
+---
+
+## Core Architecture Diagram
 
 <div align="center">
-  <img src="./assets/agentic-topology.svg" alt="Fail-Closed Agentic Architecture Topology" width="100%"/>
+  <img src="assets/agentic-topology.svg" alt="Agentic Fail-Closed Topology" width="100%" />
 </div>
 
-### Engineering Focus & Ownership Boundary (London, UK)
-
-- **Applied AI Portfolio (100% Independent MIT Open-Source):** Every repository below and every `.vercel.app` live product was designed, built, tested, and deployed independently—with **zero ownership or code overlap** with any current or past employer.
-- **Employment History:** Industrial placement as Assistant AI Software Engineer @ **Omnitech Business Ltd** (UK — FastAPI input validation schemas, structured LLM JSON prompting, synthetic GDPR QA, multi-viewport QA) & prior Technical Support Engineer / Workflow Coordinator @ **Wipro Limited** (Dell Technologies Enterprise Storage, `Apr 2022 – Sep 2023`).
-- **Education & UK Work Authorization:** MSc Computer Science, **University of East London** (`Jan 2025 – Jan 2027`). Eligible now for **up to 20 hrs/week** UK AI Internships / Part-Time Engineering; eligible for **40+ hrs/week full-time roles upon MSc completion from late Jan 2027** and subsequent **2-Year UK Graduate Route** (`£0` immediate employer sponsorship cost).
-
----
-
-### Standalone Live Products & Open-Source Repositories
-
-Every repository ships typed **Pydantic v2 / Zod** schemas, fail-closed boundaries, automated test suites (`51` MIT tests + `18` MSc Vitest), animated walkthrough GIFs, and dedicated **visually distinct** `.vercel.app` deployments:
-
-| Repository | Architecture, Trade-Offs & Docker / Local Stack | Verified Tests | Dedicated Live Product |
-| :--- | :--- | :--- | :--- |
-| [**`hybrid-rag-fastmcp`**](https://github.com/sanchitmahant/hybrid-rag-fastmcp) | **Hybrid RAG & Faithfulness Studio:** Okapi BM25 + 3-gram cosine via RRF (`k=60`), cyclic critic state graph, Luhn PII/injection guard, numeric provenance checks (`HOLD_UNGROUNDED`), live Gemini/Groq synthesis | `9/9` pytest · `1.0` Recall@3 | [**hybrid-rag-fastmcp.vercel.app ↗**](https://hybrid-rag-fastmcp.vercel.app) |
-| [**`llm-semantic-cache-gateway`**](https://github.com/sanchitmahant/llm-semantic-cache-gateway) | **LLMOps Gateway + Ollama + n8n:** SQLite WAL char-trigram semantic cache, `CLOSED`/`OPEN`/`HALF_OPEN` Groq-to-Gemini failover, **local Ollama tier**, **`docker-compose.ollama-n8n.yml`**, OpenAlex RAG | `8/8` pytest · `16.37 ms` p50 | [**llm-semantic-cache-gateway.vercel.app ↗**](https://llm-semantic-cache-gateway.vercel.app) |
-| [**`ai-automation-dag-engine`**](https://github.com/sanchitmahant/ai-automation-dag-engine) | **Stateful HITL Orchestrator + n8n Docker:** Idempotency locks, SQLite WAL state checkpoints, backoff + DLQ replay, Crossref DOI checks, **`docker-compose.n8n-ollama.yml`** & n8n JSON exporter | `5/5` pytest | [**ai-automation-dag-engine.vercel.app ↗**](https://ai-automation-dag-engine.vercel.app) |
-| [**`agentic-browser-ats-copilot`**](https://github.com/sanchitmahant/agentic-browser-ats-copilot) | **Multi-ATS Copilot & Shadow-DOM Simulator:** Split-screen DOM form planner, direct Ashby/Greenhouse resolver, fail-closed Turnstile/National Insurance gates, grounded Gemini bullet fit | `5/5` pytest | [**agentic-browser-ats-copilot.vercel.app ↗**](https://agentic-browser-ats-copilot.vercel.app) |
-| [**`uk-sponsor-mcp`**](https://github.com/sanchitmahant/uk-sponsor-mcp) | **Full GOV.UK Licensed Sponsor Index & FastMCP:** Legal-suffix normalization (`Ltd`/`Limited`/`LLP`) across **`126,718` UK Home Office rows** via bundled `.db.gz` SQLite index & `@mcp.tool()` JSON API | `3/3` pytest · `126,718` rows | [**uk-sponsor-mcp.vercel.app ↗**](https://uk-sponsor-mcp.vercel.app) |
-| [**`tabpulse-mv3`**](https://github.com/sanchitmahant/tabpulse-mv3) | **Chrome MV3 Pro Auto-Refresher & Gemini AI:** Free Screen Wake Lock (`chrome.power`), Custom Scripts, Autostart URL globs, FNV-1a DOM diffing, HTTP 429 guard & live Gemini `/api/ai-rule` | `8/8` Node tests · MV3 `v2.1` | [**tabpulse-mv3.vercel.app ↗**](https://tabpulse-mv3.vercel.app) |
-| [**`voice-vad-gateway`**](https://github.com/sanchitmahant/voice-vad-gateway) | **Hardware DSP Rack & Voice VAD Gateway:** `8 kHz` G.711 mu-law ↔ PCM16 codec, RMS/dBFS/ZCR voice gating, 24-frame burst strip, odd-byte frame rejection & Twilio HMAC-SHA1 check | `5/5` pytest · `0.088 ms` p50 | [**voice-vad-gateway.vercel.app ↗**](https://voice-vad-gateway.vercel.app) |
-| [**`quant-exchange-risk-engine`**](https://github.com/sanchitmahant/quant-exchange-risk-engine) | **Arbitrage & Pre-Trade OMS Terminal:** Dual-leg greenbook equalization, interactive exit-odds P&L curve, multi-way dutching, Poisson pricing, half-Kelly capping & liquidity/drawdown vetoes | `5/5` pytest · FastMCP | [**quant-exchange-risk-engine.vercel.app ↗**](https://quant-exchange-risk-engine.vercel.app) |
-| [**`ai-video-demo-studio`**](https://github.com/sanchitmahant/ai-video-demo-studio) | **Programmatic Video NLE Studio:** Pydantic storyboards, `edge-tts` WordBoundary ASS karaoke captions, ambient stereo synthesis, Chromium capture & FFprobe stream checks | `3/3` pytest · `11` MP4s | [**ai-video-demo-studio.vercel.app ↗**](https://ai-video-demo-studio.vercel.app) |
-| **Semantic ATS Platform *(MSc CN7000)*** | **Full-Stack Career Alignment Engine *(Private Dissertation Repo)*:** Next.js 16 + WASM MiniLM cosine scoring, subword fallback, Ashby/Greenhouse board lookup & Zod schema locks | `18/18` Vitest · `0` TS errs | [**sanchitkaushal.com/apps/novora-ats ↗**](https://sanchitkaushal.com/apps/novora-ats/) |
+Aligned to Anthropic's ***Building Effective Agents*** production engineering practices:
+- **Deterministic Routing & Circuit Breakers** (`llm-semantic-cache-gateway`) with SQLite WAL L2-trigram caching, Luhn PII scrubbing, local Ollama fallback, and `/v1/traces` telemetry spans.
+- **Evaluator-Optimizer Retrieval & Abstention** (`hybrid-rag-fastmcp`) pairing Okapi BM25 + char-trigram RRF (`k=60`), Stage-2 bigram-proximity reranking, numeric provenance gates, and **32-case golden evaluations** (`1.00` Recall@3, `1.00` OOD Abstention).
+- **Stateful Workflows with Human Oversight** (`ai-automation-dag-engine`) enforcing HITL pause/resume gates, Dead Letter Queue exponential backoff, Crossref DOI grounding, and self-hosted **n8n + Ollama Docker Compose**.
 
 ---
 
-### Core Architecture Matrix
+## Flagship Production AI Systems (Runnable on Vercel + Verified Offline Suites)
 
-| Layer | Technologies & Patterns Used |
-| :--- | :--- |
-| **Contracts & Guardrails** | Python 3.12 · FastAPI · Pydantic v2 · FastMCP (`@mcp.tool()`) · TypeScript · Zod · Luhn & PII/Injection Firewalls |
-| **Retrieval & LLMOps** | Okapi BM25 · Character-Trigram TF-IDF · Reciprocal Rank Fusion (`k=60`) · SQLite WAL Semantic Cache · Circuit Breakers |
-| **Self-Hosted & Cloud Inference** | Docker Compose · n8n Webhook Automation · Local Ollama (`11434`) · Gemini Flash-Lite · Groq (`openai/gpt-oss-20b`) |
-| **Browser, Audio, Media & CI** | Chrome Manifest V3 (`chrome.power`) · Playwright Async · ITU-T G.711 mu-law DSP · FFmpeg + Edge-TTS · Pytest / Vitest / Node Test |
+| Repository & Live Demo | Core Engineering & Anthropic Pattern | Measured Verification |
+| --- | --- | --- |
+| **[hybrid-rag-fastmcp](https://github.com/sanchitmahant/hybrid-rag-fastmcp)** · [`Live Studio`](https://hybrid-rag-fastmcp.vercel.app/) | Okapi BM25 + 3-gram cosine (`RRF k=60`), Stage-2 cross-signal reranker, PII/injection firewall, cyclic `max_hops` graph, FastMCP stdio/SSE | **11/11 Pytest** · **32-Case Golden Eval (`1.00` Recall@3 / `1.00` OOD)** · `1.42ms` p50 |
+| **[llm-semantic-cache-gateway](https://github.com/sanchitmahant/llm-semantic-cache-gateway)** · [`Live Gateway`](https://llm-semantic-cache-gateway.vercel.app/) | SQLite WAL semantic cache, Groq -> Gemini -> local **Ollama** circuit-breaker chain, OpenTelemetry-style `/v1/traces`, n8n + Ollama Docker Compose | **9/9 Pytest** · **50/50 Semantic Cache Probe Hits** (`35.85ms` p50) |
+| **[ai-automation-dag-engine](https://github.com/sanchitmahant/ai-automation-dag-engine)** · [`Live DAG`](https://ai-automation-dag-engine.vercel.app/) | 5-node stateful orchestrator (`HITL` pause/approve/reject gates, DLQ exponential backoff, Crossref grounding, `n8n` webhook export) | **5/5 Pytest** · Self-Hosted n8n + Ollama `docker-compose.n8n-ollama.yml` |
+| **[agentic-browser-ats-copilot](https://github.com/sanchitmahant/agentic-browser-ats-copilot)** · [`Live Copilot`](https://agentic-browser-ats-copilot.vercel.app/) | Autonomous Playwright Shadow-DOM portal resolver (`Greenhouse`/`Lever`/`Ashby`), anti-bot/Turnstile fail-closed halts, PII egress gate | **5/5 Pytest** · Zero unverified submission claims (`SIZED_NOT_PLACED`) |
+
+### Specialized Systems & Applied Tooling
+
+| Repository & Live Demo | Focus Domain | Verification |
+| --- | --- | --- |
+| **[voice-vad-gateway](https://github.com/sanchitmahant/voice-vad-gateway)** · [`Live DSP Rack`](https://voice-vad-gateway.vercel.app/) | 8 kHz G.711 mu-law -> PCM decoder, RMS energy (`dBFS`) & ZCR Voice Activity Detection, Twilio HMAC-SHA1 WebSocket gate | **5/5 Pytest** · `0.0875ms` p50 frame latency |
+| **[quant-exchange-risk-engine](https://github.com/sanchitmahant/quant-exchange-risk-engine)** · [`Live Risk Desk`](https://quant-exchange-risk-engine.vercel.app/) | Pre-trade liquidity & exposure checks, two-account opposite-back greenbook hedging, Kelly sizing, bivariate Poisson engine | **5/5 Pytest** · Strict Pydantic order boundaries |
+| **[tabpulse-mv3](https://github.com/sanchitmahant/tabpulse-mv3)** · [`Live Console`](https://tabpulse-mv3.vercel.app/) | Manifest V3 DOM monitor & FNV-1a diffing, Wake Lock keep-awake, autostart globs, CAPTCHA/429 circuit halts, Gemini rule compiler | **8/8 Node Tests** · Clean Vite production bundle |
+| **[ai-video-demo-studio](https://github.com/sanchitmahant/ai-video-demo-studio)** · [`Live NLE Timeline`](https://ai-video-demo-studio.vercel.app/) | Scene-locked Chromium screenshot orchestration, neural TTS pacing, FFmpeg video storyboard validator | **3/3 Pytest** · Timeline duration & asset schema checks |
+
+<sub>Secondary MCP data module: [uk-sponsor-mcp](https://github.com/sanchitmahant/uk-sponsor-mcp) (compressed GOV.UK Skilled Worker SQLite + FastMCP search module, 3/3 Pytest).</sub>
+
+---
+
+## Visual System Walkthroughs (`assets/demo.gif`)
+
+| Hybrid RAG + Stage-2 Reranker | LLM Semantic Cache + `/v1/traces` | Agentic Workflow DAG + n8n |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/sanchitmahant/hybrid-rag-fastmcp/main/assets/demo.gif" width="270" /> | <img src="https://raw.githubusercontent.com/sanchitmahant/llm-semantic-cache-gateway/main/assets/demo.gif" width="270" /> | <img src="https://raw.githubusercontent.com/sanchitmahant/ai-automation-dag-engine/main/assets/demo.gif" width="270" /> |
+
+| Agentic Browser Copilot | Voice VAD Telephony DSP | Quant Exchange Risk Desk |
+| :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/sanchitmahant/agentic-browser-ats-copilot/main/assets/demo.gif" width="270" /> | <img src="https://raw.githubusercontent.com/sanchitmahant/voice-vad-gateway/main/assets/demo.gif" width="270" /> | <img src="https://raw.githubusercontent.com/sanchitmahant/quant-exchange-risk-engine/main/assets/demo.gif" width="270" /> |
+
+---
+
+## Core Engineering Stack
+
+- **LLM & Retrieval:** Okapi BM25, Character N-Gram Embeddings, Reciprocal Rank Fusion (`k=60`), Stage-2 Proximity Reranking, Groq (`gpt-oss-20b`), Google Gemini (`gemini-flash-lite`), Local Ollama, FastMCP (`stdio` / SSE), Golden Regression Evals, OpenTelemetry-style Trace Spans
+- **Backends & Orchestration:** Python 3.12+, FastAPI, Pydantic v2, SQLite WAL, n8n + Docker Compose, Node.js, Playwright, Chrome Manifest V3
+- **Safety & Reliability:** Prompt-Injection Scanning, Luhn/UK-Phone PII Firewall, Circuit Breakers (`CLOSED / OPEN / HALF_OPEN`), Numeric Provenance Verification, Fail-Closed Trading & ATS Halts
