@@ -1,56 +1,28 @@
 # Sanchit Kaushal
 
-**Software & Applied AI Engineer · London, United Kingdom**
+**AI Product & Software Engineer · London, United Kingdom**
 
-[Portfolio & Live API Workbenches](https://sanchitkaushal.com/) · [LinkedIn](https://www.linkedin.com/in/sanchitmahant/) · [sanchitkaushal280@gmail.com](mailto:sanchitkaushal280@gmail.com)
-
----
-
-I build Python and FastAPI backend services where LLM outputs must satisfy strict software contracts: schema-validated document extraction with bounded repair retries, hybrid lexical and subword search with Stage-2 reranking and abstention, multi-provider inference routing with circuit breakers, and idempotent workflow state machines.
-
-Currently completing my MSc in Computer Science at the University of East London following an industrial placement at **Omnitech Business Ltd**, with prior enterprise support experience at **Wipro Limited** (Dell Technologies account). Eligible to work up to 20 hrs/week in the UK during final term and full-time upon course completion in late January 2027 (2-Year UK Graduate Route).
+[**Portfolio & Interactive Playground (`sanchitkaushal.com`)**](https://sanchitkaushal.com/) · [**LinkedIn**](https://www.linkedin.com/in/sanchitmahant/) · [sanchitmahant@gmail.com](mailto:sanchitmahant@gmail.com)
 
 ---
 
-## Selected Open-Source Systems
+I design and build practical AI web applications that solve everyday business problems — reading supplier invoices without VAT mistakes, answering staff and customer questions from company handbooks, cutting AI API bills with smart caching, and pausing high-value actions for manager approval.
 
-| Repository | Problem & Architecture | Verification |
-| --- | --- | --- |
-| **[llm-eval-and-repair-lab](https://github.com/sanchitmahant/llm-eval-and-repair-lab)**<br>[Live Workbench](https://sanchitkaushal.com/apps/eval-repair-studio/) | **Financial Invoice Extraction & Validation-Repair Pipeline** — Pre-model prompt-injection filter, Pydantic v2 line-item and VAT arithmetic reconciliation with validation-feedback retry loops (`max_retries=3`), and source-document numeric provenance checks. | `7/7` pytest · `16.7% -> 100.0%` across 24 adversarial invoice cases |
-| **[hybrid-rag-fastmcp](https://github.com/sanchitmahant/hybrid-rag-fastmcp)**<br>[Live Workbench](https://sanchitkaushal.com/apps/hybrid-rag-studio/) | **Technical Runbook Search & Claim Verification** — Fuses Okapi BM25 (`k1=1.5, b=0.75`) with character-trigram TF-IDF cosine via Reciprocal Rank Fusion (`k=60`), Stage-2 ordered bigram-proximity reranking, out-of-domain abstention, and claim-level numeric verification. | `12/12` pytest · `80.0% -> 93.3%` Top-1 across 36 hard distractor queries (`0.44 ms` p50) |
-| **[llm-semantic-cache-gateway](https://github.com/sanchitmahant/llm-semantic-cache-gateway)**<br>[Live Workbench](https://sanchitkaushal.com/apps/llm-gateway-studio/) | **Multi-Provider LLM Proxy, Semantic Cache & Trace Router** — Pre-egress Luhn payment-card and PII redaction, SQLite WAL semantic prompt cache, stateful `CLOSED -> OPEN -> HALF_OPEN` failover across Groq, Gemini, and local Ollama, and `/v1/traces` span telemetry. | `9/9` pytest · `50/50` paraphrase cache hits (`16.4 ms` p50) |
-| **[ai-automation-dag-engine](https://github.com/sanchitmahant/ai-automation-dag-engine)**<br>[Live Workbench](https://sanchitkaushal.com/apps/ai-automation-studio/) | **Stateful Workflow Runner with Human Approval & DLQ** — SQLite WAL idempotency locking, mandatory operator pause (`AWAITING_HUMAN_APPROVAL`) before irreversible webhook/refund calls, exponential backoff, and Dead-Letter Queue replay. | `5/5` pytest · Docker Compose (`Ollama + n8n`) |
-| **[voice-vad-gateway](https://github.com/sanchitmahant/voice-vad-gateway)**<br>[Live DSP Lab](https://sanchitkaushal.com/apps/voice-vad-lab/) | **Telephony G.711 Audio Stream & Voice Activity Gateway** — 8 kHz ITU-T G.711 mu-law to PCM16 decoder, RMS energy (`dBFS`) and Zero-Crossing Rate speech gating to filter line static prior to ASR/LLM calls, and Twilio HMAC-SHA1 verification. | `5/5` pytest · `0.088 ms` p50 per 20 ms frame |
-
-### Additional Tools & Modules
-
-- **[uk-sponsor-mcp](https://github.com/sanchitmahant/uk-sponsor-mcp)** — GOV.UK Register of Licensed Sponsors ETL (`126,718` rows) into indexed SQLite with legal-suffix normalization (`Ltd`, `Limited`, `LLP`, `PLC`) and FastMCP tools (`3/3` pytest).
-- **[quant-exchange-risk-engine](https://github.com/sanchitmahant/quant-exchange-risk-engine)** — Closed-form dual-leg hedge equalization, Half-Kelly staking caps, Poisson fair-odds modeling, and pre-trade liquidity/drawdown vetoes (`5/5` pytest).
-- **[agentic-browser-ats-copilot](https://github.com/sanchitmahant/agentic-browser-ats-copilot)** — Playwright Shadow-DOM form schema mapper resolving direct Ashby/Greenhouse endpoints and halting on sensitive PII or bot-verification gates (`5/5` pytest).
-- **[tabpulse-mv3](https://github.com/sanchitmahant/tabpulse-mv3)** — React 18 & Vite Chrome Manifest V3 DOM diff monitor with 32-bit FNV-1a snapshot hashing and automatic HTTP 429/CAPTCHA pause (`8/8` Node tests).
+Currently completing my MSc in Computer Science in London following an industrial placement at **Omnitech Business Ltd**, with prior enterprise support experience at **Wipro Limited** (Dell Technologies account). Eligible to work up to 20 hrs/week in the UK during final term and full-time upon course completion in late January 2027 (2-Year UK Graduate Route).
 
 ---
 
-## Engineering Notes: Measured Ablations & Failure Modes
+## 10 Live Cloud Products (Vercel + Interactive Demos + Source)
 
-### 1. Invoice Extraction Guardrail Ablation (`llm-eval-and-repair-lab/evals/run_ablation.py`)
-
-| Pipeline Variant | Strict Grounded Pass | Silent Failure Leak Rate | Injection Blocked |
-| --- | :---: | :---: | :---: |
-| Raw Unconstrained Output | `16.7%` (`4/24`) | `83.3%` | `0%` (`0/4`) |
-| JSON Syntax Check Only (`json.loads`) | `16.7%` (`4/24`) | `66.7%` | `0%` (`0/4`) |
-| Schema Retry Only (No Provenance / No Firewall) | `66.7%` (`16/24`) | `33.3%` | `0%` (`0/4`) |
-| **Pre-Model Firewall + Schema Retry + Numeric Provenance** | **`100.0%` (`24/24`)** | **`0.0%`** | **`100%` (`4/4`)** |
-
-- **Key finding:** Schema validation alone still passed `33.3%` of broken cases because internally consistent hallucinations (`1 x 999.00 = 999.00`) satisfy arithmetic constraints unless cross-checked against source document numeric tokens.
-
-### 2. Technical Retrieval Ablation on Scattered-Keyword Distractors (`hybrid-rag-fastmcp/evals/run_ablation.py`)
-
-| Retrieval Stage | Top-1 Accuracy | MRR@3 | OOD Abstention | P50 Latency |
-| --- | :---: | :---: | :---: | :---: |
-| Okapi BM25 Only | `80.0%` (`24/30`) | `0.861` | `100%` | `0.20 ms` |
-| Character-3-Gram Cosine Only | `86.7%` (`26/30`) | `0.933` | `100%` | `0.25 ms` |
-| Hybrid BM25 + Trigram (`RRF k=60`) | `86.7%` (`26/30`) | `0.933` | `100%` | `0.28 ms` |
-| **Hybrid RRF + Stage-2 Ordered Bigram Reranker** | **`93.3%` (`28/30`)** | **`0.967`** | **`100%`** | **`0.44 ms`** |
-
-- **Remaining trade-off:** Regex word tokenization (`[a-z0-9_]+`) preserves snake_case identifiers like `journal_mode` for exact code lookups, which accounted for the remaining `2/30` misses when queries used space-separated `"journal mode"`.
+| Product & Live Links | What It Does (Plain English) | Similar Commercial SaaS | Measured Result |
+| --- | --- | --- | --- |
+| **1. ClearLedger AI**<br>[Live Vercel App](https://llm-eval-and-repair-lab.vercel.app/) · [Demo](https://sanchitkaushal.com/apps/eval-repair-studio/) · [Repo](https://github.com/sanchitmahant/llm-eval-and-repair-lab) | Reads supplier invoices into clean accounting records, automatically catches and fixes wrong VAT or UK/US date mistakes, and blocks hidden prompt traps. | **Rossum.ai · Docsumo · Dext** | `24 / 24` test invoices accurate (up from `16.7%` raw AI) · `7/7` pytest |
+| **2. CiteSearch AI**<br>[Live Vercel App](https://hybrid-rag-fastmcp.vercel.app/) · [Demo](https://sanchitkaushal.com/apps/hybrid-rag-studio/) · [Repo](https://github.com/sanchitmahant/hybrid-rag-fastmcp) | Answers staff and customer questions across company policies and guides with exact source quotes — and honestly refuses to guess when an answer isn't in the docs. | **Glean · Perplexity for Teams · Guru** | `93.3%` #1 answer accuracy (up from `80%`) · `12/12` pytest |
+| **3. Switchboard AI**<br>[Live Vercel App](https://llm-semantic-cache-gateway.vercel.app/) · [Demo](https://sanchitkaushal.com/apps/llm-gateway-studio/) · [Repo](https://github.com/sanchitmahant/llm-semantic-cache-gateway) | Caches answers to repeated customer questions at `$0` API cost (`~2 ms`), hides leaked credit cards and emails, and switches to backup Gemini if Groq goes down. | **Cloudflare AI Gateway · Helicone · Portkey** | `50 / 50` reworded cache hits · Auto failover · `9/9` pytest |
+| **4. FlowGate AI**<br>[Live Vercel App](https://ai-automation-dag-engine.vercel.app/) · [Demo](https://sanchitkaushal.com/apps/ai-automation-studio/) · [Repo](https://github.com/sanchitmahant/ai-automation-dag-engine) | Runs safe automations automatically, pauses money-moving refunds until a human manager clicks Approve/Reject, prevents double-click charges, and retries failed jobs. | **Zapier HITL · Retool Workflows · Make** | Zero duplicate-execution risk · 1-click DLQ replay · `5/5` pytest |
+| **5. VoicePulse AI**<br>[Live Vercel App](https://voice-vad-gateway.vercel.app/) · [Demo](https://sanchitkaushal.com/apps/voice-vad-lab/) · [Repo](https://github.com/sanchitmahant/voice-vad-gateway) | Listens to live phone call audio (or browser mic) and detects in `<0.1 ms` whether a real caller is speaking vs. background noise so voice bots don't interrupt callers. | **Vapi.ai · Bland.ai · Krisp** | `0.09 ms` per 20 ms audio chunk · Twilio verified · `5/5` pytest |
+| **6. SponsorScout UK**<br>[Live Vercel App](https://uk-sponsor-mcp.vercel.app/) · [Demo](https://sanchitkaushal.com/apps/uk-sponsor-explorer/) · [Repo](https://github.com/sanchitmahant/uk-sponsor-mcp) | Searches all `126,718` official GOV.UK Home Office employers in `<10 ms` so international graduates can check Skilled Worker visa sponsorship instantly. | **Otta Visa Filter · UKTierSponsors.co.uk** | `126,718` companies indexed in SQLite · `3/3` pytest |
+| **7. ResumeMatch & Form Copilot**<br>[Live Vercel App](https://agentic-browser-ats-copilot.vercel.app/) · [Demo](https://sanchitkaushal.com/apps/novora-ats/) · [Repo](https://github.com/sanchitmahant/agentic-browser-ats-copilot) | Scores how well a CV matches a job description without inventing fake experience, and maps Greenhouse/Ashby application fields while pausing safely on CAPTCHAs. | **Jobscan.co · Teal HQ · Simplify.jobs** | `18/18` MSc dissertation tests + `5/5` Playwright pytest |
+| **8. TabPulse Pro**<br>[Live Vercel App](https://tabpulse-mv3.vercel.app/) · [Demo](https://sanchitkaushal.com/apps/tabpulse-studio/) · [Repo](https://github.com/sanchitmahant/tabpulse-mv3) | Chrome Manifest V3 extension that watches webpages for stock drops or booking slots using plain-English rules, keeps your screen awake, and pauses on rate limits. | **Visualping.io · Distill Web Monitor** | Chrome MV3 + React 18 · `8/8` automated Node tests |
+| **9. EdgeHedge Quant**<br>[Live Vercel App](https://quant-exchange-risk-engine.vercel.app/) · [Demo](https://sanchitkaushal.com/apps/quant-risk-engine/) · [Repo](https://github.com/sanchitmahant/quant-exchange-risk-engine) | Computes exact fee-adjusted hedge sizes across two markets, enforces bankroll percentage limits, and blocks orders when market liquidity is too thin. | **OddsJam · TradingView Risk Calculator** | Closed-form fee-adjusted math · `5/5` pytest |
+| **10. DemoReel Studio**<br>[Live Vercel App](https://ai-video-demo-studio.vercel.app/) · [Demo](https://sanchitkaushal.com/apps/video-demo-studio/) · [Repo](https://github.com/sanchitmahant/ai-video-demo-studio) | Turns live app screenshots and a short JSON script into a narrated 720p HD product walkthrough MP4 with word-synced captions in one command. | **Arcade.software · Guidde · Remotion** | `11` narrated 720p MP4 demos verified · `3/3` pytest |
